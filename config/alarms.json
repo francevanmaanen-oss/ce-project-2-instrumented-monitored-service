@@ -1,0 +1,191 @@
+{
+    "MetricAlarms": [
+        {
+            "AlarmName": "UberClone-BillingAlert",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:845587649055:alarm:UberClone-BillingAlert",
+            "AlarmDescription": "Estimated AWS charges exceeded $10",
+            "AlarmConfigurationUpdatedTimestamp": "2026-05-28T14:32:42.938000+00:00",
+            "ActionsEnabled": true,
+            "OKActions": [],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Threshold Crossed: 1 datapoint [0.0 (27/05/26 14:33:00)] was not greater than the threshold (10.0).",
+            "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-05-28T14:33:32.249+0000\",\"startDate\":\"2026-05-27T14:33:00.000+0000\",\"statistic\":\"Maximum\",\"period\":86400,\"recentDatapoints\":[0.0],\"threshold\":10.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-05-27T14:33:00.000+0000\",\"sampleCount\":4.0,\"value\":0.0}]}",
+            "StateUpdatedTimestamp": "2026-05-28T14:33:32.251000+00:00",
+            "MetricName": "EstimatedCharges",
+            "Namespace": "AWS/Billing",
+            "Statistic": "Maximum",
+            "Dimensions": [
+                {
+                    "Name": "Currency",
+                    "Value": "USD"
+                }
+            ],
+            "Period": 86400,
+            "EvaluationPeriods": 1,
+            "Threshold": 10.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-05-28T14:33:32.251000+00:00"
+        },
+        {
+            "AlarmName": "UberClone-HighCPU",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:845587649055:alarm:UberClone-HighCPU",
+            "AlarmDescription": "EC2 CPU above 70% — check for chaos injection or traffic spike",
+            "AlarmConfigurationUpdatedTimestamp": "2026-05-28T06:46:20.233000+00:00",
+            "ActionsEnabled": true,
+            "OKActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Threshold Crossed: 2 datapoints [0.8222224075540124 (28/05/26 06:45:00), 0.9133332223287036 (28/05/26 06:40:00)] were not greater than the threshold (70.0) and 1 missing datapoint was treated as [NonBreaching].",
+            "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-05-28T06:47:41.109+0000\",\"startDate\":\"2026-05-28T06:40:00.000+0000\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[0.9133332223287036,null,null,null,null,0.8222224075540124],\"threshold\":70.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-05-28T06:45:00.000+0000\",\"sampleCount\":3.0,\"value\":0.8222224075540124}]}",
+            "StateUpdatedTimestamp": "2026-05-28T06:47:41.110000+00:00",
+            "MetricName": "CPUUtilization",
+            "Namespace": "AWS/EC2",
+            "Statistic": "Average",
+            "Dimensions": [
+                {
+                    "Name": "InstanceId",
+                    "Value": "i-0154cc8489ca1dfa0"
+                }
+            ],
+            "Period": 60,
+            "EvaluationPeriods": 3,
+            "Threshold": 70.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-05-28T06:47:41.110000+00:00"
+        },
+        {
+            "AlarmName": "UberClone-HighLatency-Critical",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:845587649055:alarm:UberClone-HighLatency-Critical",
+            "AlarmDescription": "CRITICAL: Ride request latency exceeded 2000ms — immediate action required",
+            "AlarmConfigurationUpdatedTimestamp": "2026-05-28T06:46:20.223000+00:00",
+            "ActionsEnabled": true,
+            "OKActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Threshold Crossed: no datapoints were received for 1 period and 1 missing datapoint was treated as [NonBreaching].",
+            "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-05-28T06:46:46.240+0000\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[],\"threshold\":2000.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-05-28T06:45:00.000+0000\"}]}",
+            "StateUpdatedTimestamp": "2026-05-28T06:46:46.242000+00:00",
+            "MetricName": "RequestLatency",
+            "Namespace": "UberCloneApp",
+            "Statistic": "Average",
+            "Dimensions": [
+                {
+                    "Name": "Path",
+                    "Value": "/rides/request"
+                }
+            ],
+            "Period": 60,
+            "EvaluationPeriods": 1,
+            "Threshold": 2000.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-05-28T06:46:46.242000+00:00"
+        },
+        {
+            "AlarmName": "UberClone-HighLatency-Warning",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:845587649055:alarm:UberClone-HighLatency-Warning",
+            "AlarmDescription": "Ride request latency exceeded 500ms — investigate immediately",
+            "AlarmConfigurationUpdatedTimestamp": "2026-05-28T06:46:20.222000+00:00",
+            "ActionsEnabled": true,
+            "OKActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Threshold Crossed: no datapoints were received for 2 periods and 2 missing datapoints were treated as [NonBreaching].",
+            "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-05-28T06:47:26.144+0000\",\"statistic\":\"Average\",\"period\":60,\"recentDatapoints\":[],\"threshold\":500.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-05-28T06:46:00.000+0000\"}]}",
+            "StateUpdatedTimestamp": "2026-05-28T06:47:26.146000+00:00",
+            "MetricName": "RequestLatency",
+            "Namespace": "UberCloneApp",
+            "Statistic": "Average",
+            "Dimensions": [
+                {
+                    "Name": "Path",
+                    "Value": "/rides/request"
+                }
+            ],
+            "Period": 60,
+            "EvaluationPeriods": 2,
+            "Threshold": 500.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-05-28T06:47:26.146000+00:00"
+        },
+        {
+            "AlarmName": "UberClone-NoDriversAvailable",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:845587649055:alarm:UberClone-NoDriversAvailable",
+            "AlarmDescription": "CRITICAL: Zero drivers available — all ride requests will fail",
+            "AlarmConfigurationUpdatedTimestamp": "2026-05-28T06:46:20.221000+00:00",
+            "ActionsEnabled": true,
+            "OKActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Threshold Crossed: 1 datapoint [5.0 (28/05/26 13:53:00)] was not less than the threshold (1.0).",
+            "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-05-28T13:54:03.491+0000\",\"startDate\":\"2026-05-28T13:53:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[5.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-05-28T13:53:00.000+0000\",\"sampleCount\":157.0,\"value\":5.0}]}",
+            "StateUpdatedTimestamp": "2026-05-28T13:54:03.494000+00:00",
+            "MetricName": "DriverAvailability",
+            "Namespace": "UberCloneApp",
+            "Statistic": "Maximum",
+            "Dimensions": [],
+            "Period": 60,
+            "EvaluationPeriods": 1,
+            "Threshold": 1.0,
+            "ComparisonOperator": "LessThanThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-05-28T13:54:03.494000+00:00"
+        },
+        {
+            "AlarmName": "UberClone-RideMatchFailures",
+            "AlarmArn": "arn:aws:cloudwatch:us-east-1:845587649055:alarm:UberClone-RideMatchFailures",
+            "AlarmDescription": "Riders cannot be matched with drivers — check driver availability",
+            "AlarmConfigurationUpdatedTimestamp": "2026-05-28T06:46:20.199000+00:00",
+            "ActionsEnabled": true,
+            "OKActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "AlarmActions": [
+                "arn:aws:sns:us-east-1:845587649055:observability-alerts"
+            ],
+            "InsufficientDataActions": [],
+            "StateValue": "OK",
+            "StateReason": "Threshold Crossed: no datapoints were received for 1 period and 1 missing datapoint was treated as [NonBreaching].",
+            "StateReasonData": "{\"version\":\"1.0\",\"queryDate\":\"2026-05-29T10:31:09.522+0000\",\"statistic\":\"Sum\",\"period\":300,\"recentDatapoints\":[],\"threshold\":5.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-05-29T10:26:00.000+0000\"}]}",
+            "StateUpdatedTimestamp": "2026-05-29T10:31:09.523000+00:00",
+            "MetricName": "RideMatchFailures",
+            "Namespace": "UberCloneApp",
+            "Statistic": "Sum",
+            "Dimensions": [],
+            "Period": 300,
+            "EvaluationPeriods": 1,
+            "Threshold": 5.0,
+            "ComparisonOperator": "GreaterThanThreshold",
+            "TreatMissingData": "notBreaching",
+            "StateTransitionedTimestamp": "2026-05-29T10:31:09.523000+00:00"
+        }
+    ],
+    "CompositeAlarms": []
+}
